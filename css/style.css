@@ -489,32 +489,3 @@ h1, h2, .unit-title span, .ub-text b { font-family: "Reem Kufi", "Tajawal", "Ami
 .round-switch button.locked { opacity: .6; }
 .round-switch .ic { width: 16px; height: 16px; }
 .round-note { max-width: 420px; margin: -4px auto 12px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; padding: 0 12px; }
-
-/* ---------- المقامات ---------- */
-.maq-folder { display: inline-block; margin-top: 4px; color: var(--primary); font-weight: 700; font-size: 14px; }
-.maq-list { display: grid; gap: 10px; }
-.maq-card { border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
-.maq-num {
-  flex: none; width: 40px; height: 40px; border-radius: 30%; display: grid; place-items: center;
-  background: var(--navy); color: var(--on-color); font-weight: 800; font-size: 17px; box-shadow: 0 3px 0 var(--navy-dark);
-}
-.maq-num.intro { background: var(--gold); color: var(--gold-ink); box-shadow: 0 3px 0 var(--gold-dark); }
-.maq-num .ic { width: 22px; height: 22px; }
-.maq-info { flex: 1; min-width: 0; }
-.maq-info b { display: block; font-family: "Amiri", serif; font-size: 19px; line-height: 1.4; }
-.maq-btns { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
-.maq-btn {
-  border: 2px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--text);
-  padding: 4px 12px 4px 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 2px 0 var(--line);
-}
-.maq-btn .ic { width: 15px; height: 15px; }
-.maq-btn.explain { border-color: var(--gold); color: var(--gold-dark); }
-.maq-btn.seen::after { content: "✓"; color: var(--primary); margin-inline-start: 2px; }
-.maq-btn:active { transform: translateY(2px); box-shadow: none; }
-.video-card { text-align: start; padding-top: 14px; }
-.video-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.video-head b { display: block; font-family: "Amiri", serif; font-size: 20px; }
-.video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
-.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-a.btn, .maq-folder { text-decoration: none; }

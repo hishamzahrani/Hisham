@@ -90,21 +90,11 @@
             <button class="btn btn-ghost btn-block" id="btn-reset">إعادة ضبط التقدّم</button>
           </div>
         </div>
-
-        <div id="tab-maqamat" class="tab">
-          <div class="panel maq-intro">
-            <h2>مقامات الحريري</h2>
-            <p class="muted">قراءة المقامات وشرحها بصوت د. هشام الزهراني. المقاطع محفوظة في جوجل درايف وتحتاج إلى اتصال بالإنترنت.</p>
-            <a class="maq-folder" id="maq-folder" target="_blank" rel="noopener">فتح المجلد كاملًا في جوجل درايف</a>
-          </div>
-          <div id="maq-list" class="maq-list"></div>
-        </div>
       </main>
 
       <nav class="bottom-nav">
         <button class="nav-btn active" data-tab="tab-path"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="7" cy="19" r="2"/><path d="M9 6l6 5M15 13l-6 5"/></svg>المسار</button>
         <button class="nav-btn" data-tab="tab-review"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.4h-4.4M5.5 21v-4.4h4.4"/></svg>المراجعة</button>
-        <button class="nav-btn" data-tab="tab-maqamat"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11M9 8h6M9 10.8h4"/></svg>المقامات</button>
         <button class="nav-btn" data-tab="tab-stats"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-8M12 20V5M19 20v-5M3 20h18"/></svg>الإحصائيات</button>
       </nav>
     </section>
@@ -219,18 +209,6 @@
       </div>
     </div>
 
-    <!-- ============ نافذة مقطع المقامة ============ -->
-    <div class="modal" id="modal-video" role="dialog" aria-modal="true">
-      <div class="modal-card video-card">
-        <div class="video-head">
-          <div><b id="v-title"></b><small class="muted" id="v-kind"></small></div>
-          <button class="icon-btn" id="v-close" aria-label="إغلاق"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-        <div class="video-frame"><iframe id="v-frame" title="مقطع المقامة" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-        <a class="btn btn-ghost btn-block" id="v-open" target="_blank" rel="noopener">فتح في جوجل درايف</a>
-      </div>
-    </div>
-
     <div class="toast" id="toast"></div>
   </div>
 
@@ -270,7 +248,6 @@
   <script src="js/cite-iq.js"></script>
   <script src="js/removed.js"></script>
   <script src="js/balance.js"></script>
-  <script src="js/maqamat.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

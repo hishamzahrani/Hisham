@@ -501,49 +501,6 @@
     });
   }
 
-  // ------------------------------------------------------------------
-  // المقامات: قائمة المقاطع ومشغّلها (من جوجل درايف)
-  // ------------------------------------------------------------------
-  const driveUrl = (id, preview) => `https://drive.google.com/file/d/${id}/${preview ? "preview" : "view"}`;
-  function renderMaqamat() {
-    if (typeof MAQAMAT === "undefined") return;
-    $("maq-folder").href = MAQAMAT_FOLDER;
-    const seen = state.seenVideos || {};
-    const list = $("maq-list");
-    list.innerHTML = "";
-    MAQAMAT.forEach((m) => {
-      const card = el("div", "maq-card");
-      card.appendChild(el("div", "maq-num" + (m.n ? "" : " intro"), m.n ? toAr(m.n) : ic("maqama")));
-      const info = el("div", "maq-info", `<b>${m.name}</b>`);
-      const btns = el("div", "maq-btns");
-      [["read", "قراءة"], ["explain", "شرح"]].forEach(([kind, label]) => {
-        const id = m[kind];
-        if (!id) return;
-        const b = el("button", `maq-btn ${kind}${seen[id] ? " seen" : ""}`, `${ic("play", "", true)}${label}`);
-        b.addEventListener("click", () => openVideo(m, kind, label));
-        btns.appendChild(b);
-      });
-      info.appendChild(btns);
-      card.appendChild(info);
-      list.appendChild(card);
-    });
-  }
-  function openVideo(m, kind, label) {
-    const id = m[kind];
-    $("v-title").textContent = m.name;
-    $("v-kind").textContent = label;
-    $("v-frame").src = driveUrl(id, true);
-    $("v-open").href = driveUrl(id, false);
-    $("modal-video").classList.add("open");
-    state.seenVideos = state.seenVideos || {};
-    if (!state.seenVideos[id]) { state.seenVideos[id] = 1; save(); }
-  }
-  function closeVideo() {
-    $("modal-video").classList.remove("open");
-    $("v-frame").src = "about:blank";   // إيقاف التشغيل
-    renderMaqamat();
-  }
-
   function renderStats() {
     $("k-streak").textContent = toAr(effectiveStreak());
     $("k-xp").textContent = toAr(state.xp);
@@ -1240,7 +1197,6 @@
         document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.id === b.dataset.tab));
         window.scrollTo(0, 0);
         if (b.dataset.tab === "tab-path") { renderHome._scrolled = false; renderHome(); }
-        if (b.dataset.tab === "tab-maqamat") renderMaqamat();
       })
     );
     $("m-start").addEventListener("click", () => {
@@ -1250,8 +1206,6 @@
     });
     $("m-close").addEventListener("click", closeModal);
     $("modal-stage").addEventListener("click", (e) => { if (e.target.id === "modal-stage") closeModal(); });
-    $("v-close").addEventListener("click", closeVideo);
-    $("modal-video").addEventListener("click", (e) => { if (e.target.id === "modal-video") closeVideo(); });
     $("btn-check").addEventListener("click", onCheck);
     $("btn-quit").addEventListener("click", async () => {
       if (L && L.done > 0 && !(await ask("هل تريد الخروج؟", "سيضيع تقدّمك في هذا الدرس.", "خروج"))) return;
