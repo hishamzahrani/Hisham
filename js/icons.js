@@ -15,6 +15,8 @@ const ICON_PATHS = {
   target:  '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
   path:    '<circle cx="7" cy="5" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="7" cy="19" r="2"/><path d="M9 6l6 5M15 13l-6 5"/>',
   review:  '<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.4h-4.4M5.5 21v-4.4h4.4"/>',
+  play:    '<path d="M8 5.5v13l10.5-6.5z"/>',
+  maqama:  '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11M9 8h6M9 10.8h4"/>',
   stats:   '<path d="M5 20v-8M12 20V5M19 20v-5M3 20h18"/>',
   close:   '<path d="M6 6l12 12M18 6L6 18"/>',
   check:   '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
