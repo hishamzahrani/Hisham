@@ -1,52 +1,44 @@
 import React from 'react';
 import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, Audio } from 'remotion';
-import { useFonts, FPS } from './look';
-import { EpisodeTitle, EPISODE_TITLE_DURATION } from './EpisodeTitle';
+import { useFonts } from './look';
+import { EpisodeTitle } from './EpisodeTitle';
 import { RootRail } from './RootRail';
-import { Outro, OUTRO_DURATION } from './Outro';
-import { SFX } from './sfx';
+import { Outro } from './Outro';
+import { sfxFor } from './sfx';
+import { CUT, EPISODES, timeline } from './episodes';
 
-export const SRC_FRAMES = 2938; // 122.42s @24
-export const CUT = 118; // series intro text fully gone at src f118; speech starts f118
-
-// single source of truth for the timeline
-export const SHOTS = {
-  seriesIntro: { from: 0, duration: CUT },
-  title: { from: CUT, duration: EPISODE_TITLE_DURATION },
-  body: { from: CUT + EPISODE_TITLE_DURATION, duration: SRC_FRAMES - CUT },
-  outro: { from: CUT + EPISODE_TITLE_DURATION + SRC_FRAMES - CUT, duration: OUTRO_DURATION },
-};
-export const TOTAL = SHOTS.outro.from + SHOTS.outro.duration;
-
-const Body: React.FC = () => {
+const Body: React.FC<{ ep: number }> = ({ ep }) => {
+  const e = EPISODES[ep];
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
-      <OffthreadVideo src={staticFile('ep26.mp4')} startFrom={CUT} />
-      <RootRail srcFrame={f + CUT} />
+      <OffthreadVideo src={staticFile(e.video)} startFrom={CUT} />
+      <RootRail srcFrame={f + CUT} roots={e.roots} cards={e.cards} srcFrames={e.srcFrames} />
     </AbsoluteFill>
   );
 };
 
-export const Main: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => {
+export const Main: React.FC<{ ep: number; sfx?: boolean }> = ({ ep, sfx = true }) => {
   useFonts();
+  const e = EPISODES[ep];
+  const { shots } = timeline(e);
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      <Sequence from={SHOTS.seriesIntro.from} durationInFrames={SHOTS.seriesIntro.duration}>
-        <OffthreadVideo src={staticFile('ep26.mp4')} />
+      <Sequence from={shots.seriesIntro.from} durationInFrames={shots.seriesIntro.duration}>
+        <OffthreadVideo src={staticFile(e.video)} />
       </Sequence>
-      <Sequence from={SHOTS.title.from} durationInFrames={SHOTS.title.duration}>
-        <EpisodeTitle />
+      <Sequence from={shots.title.from} durationInFrames={shots.title.duration}>
+        <EpisodeTitle ep={e.ep} roots={e.roots} duration={shots.title.duration} />
       </Sequence>
-      <Sequence from={SHOTS.body.from} durationInFrames={SHOTS.body.duration}>
-        <Body />
+      <Sequence from={shots.body.from} durationInFrames={shots.body.duration}>
+        <Body ep={ep} />
       </Sequence>
-      <Sequence from={SHOTS.outro.from} durationInFrames={SHOTS.outro.duration}>
-        <Outro />
+      <Sequence from={shots.outro.from} durationInFrames={shots.outro.duration}>
+        <Outro roots={e.roots} />
       </Sequence>
       {sfx &&
-        SFX.map((s, i) => (
-          <Sequence key={i} from={Math.round(s.from)} durationInFrames={s.dur ?? FPS * 4}>
+        sfxFor(e).map((s, i) => (
+          <Sequence key={i} from={Math.round(s.from)} durationInFrames={s.dur}>
             <Audio src={staticFile(s.src)} volume={s.volume} />
           </Sequence>
         ))}

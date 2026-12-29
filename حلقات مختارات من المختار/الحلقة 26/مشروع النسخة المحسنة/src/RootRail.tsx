@@ -3,12 +3,8 @@
 // moment the episode's own blue root card appears, so the rail always names the current root.
 import React from 'react';
 import { interpolate } from 'remotion';
-import { EASE_EXIT, EASE_OUT, FONT, INK2, ROOTS, RootPill, ramp, FPS } from './look';
+import { EASE_EXIT, EASE_OUT, FONT, INK2, RootPill, ramp, FPS } from './look';
 
-// source-video seconds (detected blue root cards: 8.5, 61.75, 71.5, 84.25, 109.25)
-export const RAIL_IN = 8.8;
-export const RAIL_OUT = 121.0;
-export const SWAPS = [8.8, 62.0, 71.8, 84.5, 109.5];
 
 const SWAP = 7; // frames to complete a swap (8f@30)
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -24,8 +20,11 @@ const VBlur: React.FC<{ id: string; std: number }> = ({ id, std }) => (
 const inYAt = (bf: number) => mix(56, 0, ramp(bf, 0, SWAP, EASE_OUT));
 const outYAt = (bf: number) => mix(0, -62, ramp(bf, 0, SWAP - 1, EASE_EXIT));
 
-export const RootRail: React.FC<{ srcFrame: number }> = ({ srcFrame }) => {
+export const RootRail: React.FC<{ srcFrame: number; roots: string[]; cards: number[]; srcFrames: number }> = ({ srcFrame, roots: ROOTS, cards, srcFrames }) => {
   const sec = srcFrame / FPS;
+  const SWAPS = cards.map((c) => c + 0.3);
+  const RAIL_IN = SWAPS[0];
+  const RAIL_OUT = srcFrames / FPS - 1.4;
   const inT = ramp(srcFrame, RAIL_IN * FPS, RAIL_IN * FPS + 12);
   const outT = ramp(srcFrame, RAIL_OUT * FPS, RAIL_OUT * FPS + 10, EASE_EXIT);
   const vis = inT * (1 - outT);
@@ -102,7 +101,7 @@ export const RootRail: React.FC<{ srcFrame: number }> = ({ srcFrame }) => {
       </div>
 
       {/* progress: five dots, filled up to the current root */}
-      <div style={{ display: 'flex', gap: 8, marginRight: 4 }}>
+      <div style={{ display: 'flex', gap: ROOTS.length > 6 ? 6 : 8, marginRight: 4 }}>
         {ROOTS.map((_, i) => {
           const on = i < idx ? 1 : i === idx ? interpolate(bf, [0, SWAP], [0.35, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0;
           return (

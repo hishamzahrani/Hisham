@@ -2,14 +2,15 @@
 // + paper-title-card (accent underline, per-word press). Timings scaled 30→24fps.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, interpolate } from 'remotion';
-import { BLUE, EASE_EXIT, EASE_OUT, FONT, INK, INK2, Paper, ROOTS, RootPill, ramp } from './look';
+import { BLUE, EASE_EXIT, EASE_OUT, FONT, INK, INK2, Paper, RootPill, ramp } from './look';
 
-export const EPISODE_TITLE_DURATION = 132; // 5.5s @24
-
-const TITLE = ['الحلقة', '26'];
-
-export const EpisodeTitle: React.FC = () => {
+export const EpisodeTitle: React.FC<{ ep: number; roots: string[]; duration: number }> = ({ ep, roots, duration: D }) => {
   const f = useCurrentFrame();
+  const TITLE = ['الحلقة', String(ep)];
+  const n = roots.length;
+  const many = n > 5;
+  const perRow = many ? Math.ceil(n / 2) : n;
+  const step = many ? 4 : 5;
 
   const vDraw = interpolate(f, [0, 7], [100, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const hDraw = interpolate(f, [6, 14], [100, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -19,8 +20,8 @@ export const EpisodeTitle: React.FC = () => {
   const underline = ramp(f, 30, 46);
 
   // exit: lift + shrink + fade (7f), then black tail that matches the source's black before the speaker fades in
-  const out = ramp(f, 116, 123, EASE_EXIT);
-  const black = Math.max(ramp(f, 118, 128), 1 - ramp(f, 0, 6));
+  const out = ramp(f, D - 16, D - 9, EASE_EXIT);
+  const black = Math.max(ramp(f, D - 14, D - 4), 1 - ramp(f, 0, 6));
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
@@ -87,23 +88,21 @@ export const EpisodeTitle: React.FC = () => {
 
           <div style={{ height: 6, width: 240, margin: '18px auto 46px', borderRadius: 3, background: BLUE, transform: `scaleX(${underline})` }} />
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 26, direction: 'rtl' }}>
-            {ROOTS.map((r, i) => {
-              const d = 34 + i * 5;
-              const t = ramp(f, d, d + 10, EASE_OUT);
-              return (
-                <div
-                  key={r}
-                  style={{
-                    opacity: t,
-                    transform: `scale(${1.28 - 0.28 * t})`,
-                    filter: `blur(${(1 - t) * 7}px)`,
-                  }}
-                >
-                  <RootPill text={r} size={58} />
-                </div>
-              );
-            })}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
+            {Array.from({ length: Math.ceil(n / perRow) }, (_, row) => (
+              <div key={row} style={{ display: 'flex', justifyContent: 'center', gap: 26, direction: 'rtl' }}>
+                {roots.slice(row * perRow, row * perRow + perRow).map((r, j) => {
+                  const i = row * perRow + j;
+                  const d = 34 + i * step;
+                  const t = ramp(f, d, d + 10, EASE_OUT);
+                  return (
+                    <div key={r} style={{ opacity: t, transform: `scale(${1.28 - 0.28 * t})`, filter: `blur(${(1 - t) * 7}px)` }}>
+                      <RootPill text={r} size={many ? 50 : 58} />
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
       </Paper>
