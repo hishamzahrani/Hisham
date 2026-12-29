@@ -1,0 +1,3 @@
+{ "name":"ep26fx","private":true,
+  "dependencies":{"@remotion/cli":"4.0.484","@remotion/renderer":"4.0.484","@remotion/bundler":"4.0.484","react":"19.2.7","react-dom":"19.2.7","remotion":"4.0.484","@fontsource/noto-naskh-arabic":"^5"},
+  "devDependencies":{"@types/react":"19.2.17","typescript":"6.0.3"} }
